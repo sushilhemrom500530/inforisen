@@ -1,0 +1,300 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 426px;
+  overflow: hidden;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 52% 103%, rgb(49 41 43 / 78%), transparent 57%),
+    linear-gradient(180deg, #030303 0%, #080707 68%, #171516 100%);
+  color: #f7f4f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.banner::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 10%), transparent);
+  content: "";
+}
+
+.dome {
+  position: absolute;
+  z-index: -1;
+  top: 24px;
+  left: 50%;
+  width: min(78vw, 760px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 40px,
+      rgb(255 145 61 / 8%) 41px 80px
+    ),
+    radial-gradient(ellipse at 50% 6%, rgb(255 137 57 / 43%), transparent 61%);
+  box-shadow: 0 -12px 40px rgb(255 113 37 / 12%);
+  mask-image: linear-gradient(#000 0%, rgb(0 0 0 / 80%) 45%, transparent 83%);
+  pointer-events: none;
+}
+
+.globe {
+  position: absolute;
+  z-index: -1;
+  top: 5px;
+  left: 50%;
+  width: min(72vw, 720px);
+  aspect-ratio: 1280 / 720;
+  transform: translateX(-30%);
+  background: url("../../../assets/vactor.png") center / contain no-repeat;
+  opacity: 0.23;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  display: grid;
+  width: min(1244px, 73.17vw);
+  min-height: 426px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin-inline: auto;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 36px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  min-height: 15px;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid rgb(255 142 55 / 48%);
+  border-radius: 4px;
+  background: rgb(255 127 43 / 8%);
+  color: #ff943f;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.heading {
+  max-width: 410px;
+  margin: 8px 0 7px;
+  font-size: clamp(23px, 2.1vw, 38px);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.heading span {
+  display: block;
+  color: #ff7b32;
+}
+
+.description,
+.offer {
+  max-width: 420px;
+  margin: 0;
+  color: #e2dddd;
+  font-size: clamp(8px, 0.68vw, 12px);
+  line-height: 1.7;
+}
+
+.offer {
+  margin-top: 5px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.signIn,
+.createAccount {
+  display: inline-flex;
+  min-width: 101px;
+  min-height: 29px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.signIn {
+  border: 1px solid #ffb078;
+  background: linear-gradient(180deg, #ff9a51, #fa5c1e);
+  box-shadow: 0 0 14px rgb(255 111 42 / 30%);
+}
+
+.createAccount {
+  border: 1px solid rgb(255 179 102 / 55%);
+  background: rgb(14 13 13 / 75%);
+}
+
+.signIn:hover,
+.createAccount:hover {
+  transform: translateY(-2px);
+}
+
+.signIn:hover {
+  box-shadow: 0 0 19px rgb(255 111 42 / 55%);
+}
+
+.createAccount:hover {
+  background: rgb(255 124 48 / 14%);
+}
+
+.lock {
+  position: relative;
+  width: 6px;
+  height: 5px;
+  margin-top: 3px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+}
+
+.lock::before {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 4px;
+  border: 1px solid currentColor;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  content: "";
+}
+
+.artwork {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-right: -6%;
+}
+
+.artworkImage {
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgb(255 99 32 / 10%));
+}
+
+.banner :is(a):focus-visible {
+  outline: 2px solid #ffc07e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .banner {
+    min-height: 0;
+    padding-block: 32px 18px;
+  }
+
+  .dome {
+    top: 25%;
+    width: min(128vw, 620px);
+  }
+
+  .globe {
+    top: 35%;
+    left: 50%;
+    width: min(116vw, 560px);
+    transform: translateX(-50%);
+  }
+
+  .content {
+    width: min(100% - 36px, 520px);
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .copy {
+    padding-block: 0;
+  }
+
+  .heading {
+    max-width: 500px;
+    margin-top: 10px;
+    font-size: clamp(27px, 7vw, 36px);
+    line-height: 1.13;
+  }
+
+  .description,
+  .offer {
+    max-width: 470px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .offer {
+    margin-top: 7px;
+  }
+
+  .actions {
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .signIn,
+  .createAccount {
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 11px;
+  }
+
+  .artwork {
+    min-height: 0;
+    margin: -2px auto -12px;
+  }
+
+  .artworkImage {
+    width: min(100%, 390px);
+  }
+}
+
+@media (max-width: 380px) {
+  .content {
+    width: calc(100% - 28px);
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .description,
+  .offer {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signIn,
+  .createAccount {
+    transition: none;
+  }
+}
