@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 426px;
+  min-height: 416px;
   overflow: hidden;
   align-items: center;
   background:
@@ -24,31 +24,30 @@
 .dome {
   position: absolute;
   z-index: -1;
-  top: 24px;
+  top: 16px;
   left: 50%;
-  width: min(78vw, 760px);
-  aspect-ratio: 1;
+  width: min(76vw, 770px);
+  aspect-ratio: 1632 / 929;
   transform: translateX(-50%);
-  border-radius: 50%;
   background:
     repeating-linear-gradient(
       90deg,
       transparent 0 40px,
       rgb(255 145 61 / 8%) 41px 80px
     ),
+    url("../../../assets/ellips.png") center / 100% 100% no-repeat,
     radial-gradient(ellipse at 50% 6%, rgb(255 137 57 / 43%), transparent 61%);
-  box-shadow: 0 -12px 40px rgb(255 113 37 / 12%);
-  mask-image: linear-gradient(#000 0%, rgb(0 0 0 / 80%) 45%, transparent 83%);
+  opacity: 0.4;
   pointer-events: none;
 }
 
 .globe {
   position: absolute;
   z-index: -1;
-  top: 5px;
+  top: 55px;
   left: 50%;
   width: min(72vw, 720px);
-  aspect-ratio: 1280 / 720;
+  aspect-ratio: 1260 / 753;
   transform: translateX(-30%);
   background: url("../../../assets/vactor.png") center / contain no-repeat;
   opacity: 0.23;
@@ -59,16 +58,17 @@
   position: relative;
   display: grid;
   width: min(1244px, 73.17vw);
-  min-height: 426px;
+  min-height: 416px;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   margin-inline: auto;
+  transform: translateY(-10px);
 }
 
 .copy {
   position: relative;
   z-index: 1;
-  padding-block: 36px;
+  transform: translateY(-7px);
 }
 
 .eyebrow {
@@ -103,10 +103,10 @@
 
 .description,
 .offer {
-  max-width: 420px;
+  max-width: 280px;
   margin: 0;
   color: #e2dddd;
-  font-size: clamp(8px, 0.68vw, 12px);
+  font-size: clamp(7px, 0.68vw, 12px);
   line-height: 1.7;
 }
 
@@ -117,8 +117,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 22px;
+  gap: 6px;
+  margin-top: 24px;
 }
 
 .signIn,
@@ -148,6 +148,7 @@
 }
 
 .createAccount {
+  min-width: 98px;
   border: 1px solid rgb(255 179 102 / 55%);
   background: rgb(14 13 13 / 75%);
 }
@@ -192,7 +193,7 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  margin-right: -6%;
+  transform: translateX(-1.5%);
 }
 
 .artworkImage {
@@ -231,10 +232,11 @@
     min-height: 0;
     grid-template-columns: 1fr;
     gap: 10px;
+    transform: none;
   }
 
   .copy {
-    padding-block: 0;
+    transform: none;
   }
 
   .heading {
@@ -270,6 +272,7 @@
   .artwork {
     min-height: 0;
     margin: -2px auto -12px;
+    transform: none;
   }
 
   .artworkImage {

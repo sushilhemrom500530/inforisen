@@ -4,10 +4,10 @@
   --nav-surface: #0a0a0a;
   --nav-glow: rgb(39 22 5 / 56%);
   --nav-edge: #111;
-  --nav-height: clamp(52px, 4.59vw, 78px);
-  --nav-text-size: clamp(9px, 0.79vw, 13.5px);
-  --switch-width: clamp(37px, 3.27vw, 56px);
-  --switch-height: clamp(19px, 1.68vw, 29px);
+  --nav-height: clamp(38px, 4vw, 76px);
+  --nav-text-size: clamp(7px, 0.79vw, 13.5px);
+  --switch-width: clamp(30px, 3.27vw, 56px);
+  --switch-height: clamp(16px, 1.68vw, 29px);
 
   flex: none;
   border-block-start: 1px solid #bf9b25;
@@ -33,7 +33,7 @@
 
 .nav {
   display: flex;
-  width: min(clamp(829px, 73.17vw, 1244px), calc(100% - 48px));
+  width: min(1244px, 73.17vw, calc(100% - 48px));
   min-height: var(--nav-height);
   align-items: center;
   justify-content: space-between;
@@ -42,7 +42,7 @@
 
 .brand {
   color: var(--nav-strong);
-  font-size: clamp(15px, 1.32vw, 22.5px);
+  font-size: clamp(12px, 1.32vw, 22.5px);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -57,7 +57,7 @@
 .desktopLinks {
   display: flex;
   align-items: center;
-  gap: clamp(21px, 1.86vw, 32px);
+  gap: clamp(14px, 1.86vw, 32px);
 }
 
 .desktopLinks a,
@@ -77,7 +77,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.06vw, 18px);
+  gap: clamp(10px, 1.06vw, 18px);
 }
 
 .signUp {
