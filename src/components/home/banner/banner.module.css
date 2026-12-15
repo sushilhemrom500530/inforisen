@@ -1,8 +1,10 @@
 .banner {
+  --hero-height: clamp(416px, calc(55vw - 99px), 700px);
+
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 416px;
+  min-height: var(--hero-height);
   overflow: hidden;
   align-items: center;
   background:
@@ -24,9 +26,9 @@
 .dome {
   position: absolute;
   z-index: -1;
-  top: 16px;
+  top: 1.95vw;
   left: 50%;
-  width: min(76vw, 770px);
+  width: clamp(710px, calc(88vw - 113px), 1100px);
   aspect-ratio: 1632 / 929;
   transform: translateX(-50%);
   background:
@@ -44,11 +46,10 @@
 .globe {
   position: absolute;
   z-index: -1;
-  top: 55px;
-  left: 50%;
-  width: min(72vw, 720px);
+  top: 6.2vw;
+  left: 17vw;
+  width: min(68vw, 820px);
   aspect-ratio: 1260 / 753;
-  transform: translateX(-30%);
   background: url("../../../assets/vactor.png") center / contain no-repeat;
   opacity: 0.23;
   pointer-events: none;
@@ -57,30 +58,29 @@
 .content {
   position: relative;
   display: grid;
-  width: min(1244px, 73.17vw);
-  min-height: 416px;
+  width: min(1244px, calc(100% - clamp(250px, 22.67vw, 272px)));
+  min-height: var(--hero-height);
   grid-template-columns: 1fr 1fr;
-  align-items: center;
+  align-items: start;
   margin-inline: auto;
-  transform: translateY(-10px);
 }
 
 .copy {
   position: relative;
   z-index: 1;
-  transform: translateY(-7px);
+  margin-top: clamp(85px, 9.33vw, 112px);
 }
 
 .eyebrow {
   display: inline-flex;
-  min-height: 15px;
+  min-height: clamp(15px, 1.5vw, 18px);
   align-items: center;
   padding: 2px 8px;
   border: 1px solid rgb(255 142 55 / 48%);
   border-radius: 4px;
   background: rgb(255 127 43 / 8%);
   color: #ff943f;
-  font-size: 7px;
+  font-size: clamp(7px, 0.67vw, 9px);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -88,8 +88,8 @@
 
 .heading {
   max-width: 410px;
-  margin: 8px 0 7px;
-  font-size: clamp(23px, 2.1vw, 38px);
+  margin: clamp(8px, 1vw, 12px) 0 7px;
+  font-size: clamp(23px, 2.67vw, 38px);
   font-style: italic;
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -103,11 +103,11 @@
 
 .description,
 .offer {
-  max-width: 280px;
+  max-width: clamp(280px, calc(33vw - 28px), 370px);
   margin: 0;
   color: #e2dddd;
-  font-size: clamp(7px, 0.68vw, 12px);
-  line-height: 1.7;
+  font-size: clamp(7px, 0.83vw, 12px);
+  line-height: 1.55;
 }
 
 .offer {
@@ -118,21 +118,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 24px;
+  margin-top: clamp(24px, 3.08vw, 37px);
 }
 
 .signIn,
 .createAccount {
   display: inline-flex;
-  min-width: 101px;
-  min-height: 29px;
+  min-width: clamp(101px, 11.17vw, 134px);
+  min-height: clamp(29px, 3vw, 36px);
   align-items: center;
   justify-content: center;
   gap: 7px;
   padding: 0 11px;
-  border-radius: 6px;
+  border-radius: clamp(6px, 0.67vw, 8px);
   color: #fff;
-  font-size: 8px;
+  font-size: clamp(8px, 0.83vw, 10px);
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -148,7 +148,7 @@
 }
 
 .createAccount {
-  min-width: 98px;
+  min-width: clamp(98px, 10.83vw, 130px);
   border: 1px solid rgb(255 179 102 / 55%);
   background: rgb(14 13 13 / 75%);
 }
@@ -190,15 +190,17 @@
 .artwork {
   position: relative;
   display: flex;
-  height: 100%;
+  width: calc(100% + 10px);
+  align-self: start;
   align-items: center;
   justify-content: center;
-  transform: translateX(-1.5%);
+  margin-top: 0.67vw;
+  transform: translateX(-3.5%);
 }
 
 .artworkImage {
   display: block;
-  width: min(100%, 430px);
+  width: min(100%, 470px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 24px rgb(255 99 32 / 10%));
@@ -232,11 +234,10 @@
     min-height: 0;
     grid-template-columns: 1fr;
     gap: 10px;
-    transform: none;
   }
 
   .copy {
-    transform: none;
+    margin-top: 0;
   }
 
   .heading {
@@ -271,6 +272,7 @@
 
   .artwork {
     min-height: 0;
+    width: auto;
     margin: -2px auto -12px;
     transform: none;
   }
