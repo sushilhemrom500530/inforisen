@@ -8,7 +8,7 @@
     radial-gradient(ellipse at 90% 15%, rgb(255 140 60 / 8%), transparent 40%),
     linear-gradient(180deg, #171516 0%, #0b0a0a 30%, #050505 100%);
   color: #f7f4f2;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
 }
 
 .stars {
@@ -25,7 +25,7 @@
 }
 
 .container {
-  width: min(1244px, 73.17vw, calc(100% - 48px));
+  width: min(1244px, 72.7vw, calc(100% - 48px));
   margin-inline: auto;
 }
 

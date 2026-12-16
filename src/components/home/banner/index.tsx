@@ -6,8 +6,13 @@ import styles from "./banner.module.css";
 export default function BannerSection() {
   return (
     <section className={styles.banner}>
-      <div aria-hidden="true" className={styles.dome} />
-      <div aria-hidden="true" className={styles.globe} />
+      {/* Decorative planet: glowing striped rim, dark sphere, dotted world map */}
+      <div aria-hidden="true" className={styles.backdrop}>
+        <div className={styles.rim} />
+        <div className={styles.planet}>
+          <div className={styles.dots} />
+        </div>
+      </div>
 
       <div className={styles.content}>
         <div className={styles.copy}>
@@ -40,7 +45,7 @@ export default function BannerSection() {
             alt="Inforisen social media marketing growth illustration"
             className={styles.artworkImage}
             priority
-            sizes="(max-width: 640px) 90vw, (max-width: 900px) 48vw, 560px"
+            sizes="(max-width: 767px) 90vw, 36vw"
             src={bannerArtwork}
           />
         </div>

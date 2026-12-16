@@ -1,144 +1,171 @@
+/*
+ * Desktop values are measured from the 1204px-wide design and expressed in vw
+ * (1vw = 12.04px there), so the layout scales proportionally on every
+ * desktop width. Large screens are capped at 1720px via --u.
+ */
 .banner {
-  --hero-height: clamp(440px, 42vw, 640px);
+  --u: min(1vw, 17.2px);
+  --planet: calc(var(--u) * 75.1);
+  --planet-top: calc(var(--u) * 6.06);
 
   position: relative;
   isolation: isolate;
-  display: grid;
-  min-height: var(--hero-height);
   overflow: hidden;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 52% 103%, rgb(49 41 43 / 78%), transparent 57%),
-    linear-gradient(180deg, #030303 0%, #080707 68%, #171516 100%);
+  background: #020202;
   color: #f7f4f2;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: inherit;
 }
 
+/* Fade the planet into black at the bottom of the banner */
 .banner::after {
   position: absolute;
   z-index: -1;
   inset: auto 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 10%), transparent);
+  height: 22%;
+  background: linear-gradient(180deg, transparent, #020202 85%);
   content: "";
+  pointer-events: none;
 }
 
-.dome {
+/* ---------- Decorative planet ---------- */
+.backdrop {
   position: absolute;
-  z-index: -1;
-  top: 1.95vw;
+  z-index: -2;
+  top: var(--planet-top);
   left: 50%;
-  width: clamp(710px, calc(88vw - 113px), 1100px);
-  aspect-ratio: 1632 / 929;
+  width: var(--planet);
+  aspect-ratio: 1;
   transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.rim {
+  position: absolute;
+  inset: -5.73%;
+  border-radius: 50%;
   background:
     repeating-linear-gradient(
       90deg,
-      transparent 0 40px,
-      rgb(255 145 61 / 8%) 41px 80px
+      rgb(0 0 0 / 11%) 0 calc(var(--u) * 2.1),
+      rgb(255 190 140 / 5%) calc(var(--u) * 2.1) calc(var(--u) * 4.2)
     ),
-    url("../../../assets/ellips.png") center / 100% 100% no-repeat,
-    radial-gradient(ellipse at 50% 6%, rgb(255 137 57 / 43%), transparent 61%);
-  opacity: 0.4;
-  pointer-events: none;
-  /* Fade the striped box so it has no hard rectangular edges */
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+    linear-gradient(
+      180deg,
+      #ff8436 0%,
+      #e8662a 6%,
+      #a6431b 13%,
+      #4d2010 22%,
+      #1b0e09 31%,
+      transparent 42%
+    );
+  filter: blur(calc(var(--u) * 0.12))
+    drop-shadow(0 calc(var(--u) * -0.4) calc(var(--u) * 1.8) rgb(255 112 36 / 50%));
+  mask-image: linear-gradient(180deg, #000 16%, transparent 34%);
 }
 
-.globe {
+.planet {
   position: absolute;
-  z-index: -1;
-  top: 6.2vw;
-  left: 17vw;
-  width: min(68vw, 820px);
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #1f1c1c 0%, #161414 30%, #0d0c0c 55%, #060606 75%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 5%),
+    inset 0 calc(var(--u) * 0.4) calc(var(--u) * 1.2) rgb(255 120 40 / 20%);
+}
+
+.dots {
+  position: absolute;
+  top: 0.6%;
+  left: 9.05%;
+  width: 79%;
   aspect-ratio: 1260 / 753;
   background: url("../../../assets/vactor.png") center / contain no-repeat;
-  opacity: 0.23;
-  pointer-events: none;
+  opacity: 0.32;
 }
 
+/* ---------- Content ---------- */
 .content {
   position: relative;
   display: grid;
-  /* Same width as the navbar so the logo and heading line up */
-  width: min(1244px, 73.17vw, calc(100% - 48px));
-  min-height: var(--hero-height);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 2.5vw, 40px);
+  width: min(1244px, 72.7vw, calc(100% - 48px));
+  min-height: calc(var(--u) * 45.1);
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 37.7);
+  align-items: start;
   margin-inline: auto;
-  padding-block: clamp(32px, 4vw, 64px);
 }
 
 .copy {
-  position: relative;
-  z-index: 1;
   min-width: 0;
+  padding-top: calc(var(--u) * 8.4);
 }
 
 .eyebrow {
   display: inline-flex;
-  min-height: clamp(15px, 1.5vw, 18px);
+  height: calc(var(--u) * 1.41);
+  min-height: 15px;
   align-items: center;
-  padding: 2px 8px;
-  border: 1px solid rgb(255 142 55 / 48%);
-  border-radius: 4px;
-  background: rgb(255 127 43 / 8%);
-  color: #ff943f;
-  font-size: clamp(7px, 0.67vw, 9px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  padding: 0 calc(var(--u) * 0.83);
+  border: 1px solid rgb(255 138 61 / 50%);
+  border-radius: calc(var(--u) * 0.33);
+  background: rgb(255 120 40 / 12%);
+  color: #ff8a3d;
+  font-size: max(7px, calc(var(--u) * 0.7));
+  font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1;
 }
 
 .heading {
-  max-width: 410px;
-  margin: clamp(8px, 1vw, 12px) 0 7px;
-  font-size: clamp(23px, 2.67vw, 38px);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.18;
+  margin: calc(var(--u) * 0.58) 0 0;
+  font-family: var(--font-baloo), var(--font-poppins), sans-serif;
+  font-size: max(22px, calc(var(--u) * 2.66));
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.125;
 }
 
 .heading span {
   display: block;
-  color: #ff7b32;
+  color: #ff7a2e;
 }
 
 .description,
 .offer {
-  max-width: clamp(280px, calc(33vw - 28px), 370px);
+  max-width: calc(var(--u) * 28.2);
   margin: 0;
-  color: #e2dddd;
-  font-size: clamp(7px, 0.83vw, 12px);
-  line-height: 1.55;
+  color: #dcd6d4;
+  font-size: max(9px, calc(var(--u) * 0.77));
+  line-height: 1.68;
+}
+
+.description {
+  margin-top: calc(var(--u) * 0.83);
 }
 
 .offer {
-  margin-top: 5px;
+  margin-top: calc(var(--u) * 0.54);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: clamp(24px, 3.08vw, 37px);
+  gap: calc(var(--u) * 0.66);
+  margin-top: calc(var(--u) * 2.5);
 }
 
 .signIn,
 .createAccount {
   display: inline-flex;
-  min-width: clamp(101px, 11.17vw, 134px);
-  min-height: clamp(29px, 3vw, 36px);
+  height: calc(var(--u) * 2.9);
+  min-height: 30px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0 11px;
-  border-radius: clamp(6px, 0.67vw, 8px);
+  gap: calc(var(--u) * 0.5);
+  border-radius: calc(var(--u) * 0.5);
   color: #fff;
-  font-size: clamp(8px, 0.83vw, 10px);
-  font-weight: 600;
+  font-size: max(9px, calc(var(--u) * 0.83));
+  font-weight: 500;
   text-decoration: none;
   transition:
     transform 160ms ease,
@@ -147,15 +174,20 @@
 }
 
 .signIn {
-  border: 1px solid #ffb078;
-  background: linear-gradient(180deg, #ff9a51, #fa5c1e);
-  box-shadow: 0 0 14px rgb(255 111 42 / 30%);
+  width: calc(var(--u) * 10.63);
+  min-width: 96px;
+  border: 1px solid #ffb27a;
+  background: linear-gradient(180deg, #ff9450 0%, #ff6a1f 100%);
+  box-shadow:
+    0 0 calc(var(--u) * 1.4) rgb(255 106 31 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 25%);
 }
 
 .createAccount {
-  min-width: clamp(98px, 10.83vw, 130px);
-  border: 1px solid rgb(255 179 102 / 55%);
-  background: rgb(14 13 13 / 75%);
+  width: calc(var(--u) * 10.4);
+  min-width: 120px;
+  border: 1px solid rgb(255 166 100 / 55%);
+  background: rgb(10 9 9 / 80%);
 }
 
 .signIn:hover,
@@ -164,71 +196,64 @@
 }
 
 .signIn:hover {
-  box-shadow: 0 0 19px rgb(255 111 42 / 55%);
+  box-shadow: 0 0 calc(var(--u) * 2) rgb(255 106 31 / 75%);
 }
 
 .createAccount:hover {
   background: rgb(255 124 48 / 14%);
 }
 
+.banner a:focus-visible {
+  outline: 2px solid #ffc07e;
+  outline-offset: 3px;
+}
+
 .lock {
   position: relative;
-  width: 6px;
-  height: 5px;
-  margin-top: 3px;
+  width: 0.62em;
+  height: 0.52em;
+  margin-top: 0.3em;
   border: 1px solid currentColor;
   border-radius: 1px;
 }
 
 .lock::before {
   position: absolute;
-  right: 0;
+  right: 0.06em;
   bottom: 100%;
-  left: 0;
-  height: 4px;
+  left: 0.06em;
+  height: 0.38em;
   border: 1px solid currentColor;
   border-bottom: 0;
-  border-radius: 4px 4px 0 0;
+  border-radius: 1em 1em 0 0;
   content: "";
 }
 
 .artwork {
-  position: relative;
-  display: flex;
   min-width: 0;
-  align-items: center;
-  justify-content: flex-end;
+  padding-top: calc(var(--u) * 0.33);
 }
 
 .artworkImage {
   display: block;
-  width: min(100%, 520px);
+  width: 100%;
   height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 0 24px rgb(255 99 32 / 10%));
 }
 
-.banner :is(a):focus-visible {
-  outline: 2px solid #ffc07e;
-  outline-offset: 3px;
-}
-
+/* ---------- Mobile ---------- */
 @media (max-width: 767px) {
   .banner {
-    min-height: 0;
-    padding-block: 32px 18px;
+    --planet: 128vw;
+    --planet-top: auto;
   }
 
-  .dome {
-    top: 25%;
-    width: min(128vw, 620px);
+  .backdrop {
+    top: auto;
+    bottom: -62vw;
   }
 
-  .globe {
-    top: 35%;
-    left: 50%;
-    width: min(116vw, 560px);
-    transform: translateX(-50%);
+  .banner::after {
+    height: 12%;
   }
 
   .content {
@@ -236,58 +261,74 @@
     max-width: 560px;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 0;
+    gap: 24px;
+    padding-block: 36px 8px;
+  }
+
+  .copy {
+    padding-top: 0;
+  }
+
+  .eyebrow {
+    height: 22px;
+    padding-inline: 10px;
+    border-radius: 4px;
+    font-size: 10px;
   }
 
   .heading {
-    max-width: 500px;
     margin-top: 10px;
-    font-size: clamp(27px, 7vw, 36px);
-    line-height: 1.13;
+    font-size: clamp(30px, 8.6vw, 40px);
+    line-height: 1.15;
   }
 
   .description,
   .offer {
     max-width: none;
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .description {
+    margin-top: 12px;
   }
 
   .offer {
-    margin-top: 7px;
+    margin-top: 8px;
   }
 
   .actions {
-    gap: 9px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .signIn,
   .createAccount {
-    min-height: 40px;
-    padding-inline: 16px;
-    font-size: 11px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .signIn {
+    width: auto;
+    min-width: 0;
+    flex: 0 1 130px;
+    box-shadow: 0 0 16px rgb(255 106 31 / 50%);
+  }
+
+  .createAccount {
+    width: auto;
+    min-width: 0;
+    flex: 0 1 170px;
   }
 
   .artwork {
-    justify-content: center;
+    padding-top: 0;
   }
 
   .artworkImage {
-    width: min(100%, 420px);
-  }
-}
-
-@media (max-width: 380px) {
-
-  .heading {
-    font-size: 26px;
-  }
-
-  .description,
-  .offer {
-    font-size: 11px;
+    width: min(100%, 440px);
+    margin-inline: auto;
   }
 }
 
@@ -295,5 +336,10 @@
   .signIn,
   .createAccount {
     transition: none;
+  }
+
+  .signIn:hover,
+  .createAccount:hover {
+    transform: none;
   }
 }
