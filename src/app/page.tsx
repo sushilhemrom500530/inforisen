@@ -1,4 +1,5 @@
 import BannerSection from "../components/home/banner";
+import ChooseUsSection from "../components/home/choose-us";
 import FeaturesSection from "../components/home/features";
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
     <main>
       <BannerSection />
       <FeaturesSection />
+      <ChooseUsSection />
     </main>
   );
 }
