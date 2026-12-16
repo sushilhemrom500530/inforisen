@@ -1,5 +1,5 @@
 .banner {
-  --hero-height: clamp(416px, calc(55vw - 99px), 700px);
+  --hero-height: clamp(440px, 42vw, 640px);
 
   position: relative;
   isolation: isolate;
@@ -41,6 +41,8 @@
     radial-gradient(ellipse at 50% 6%, rgb(255 137 57 / 43%), transparent 61%);
   opacity: 0.4;
   pointer-events: none;
+  /* Fade the striped box so it has no hard rectangular edges */
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
 }
 
 .globe {
@@ -58,17 +60,20 @@
 .content {
   position: relative;
   display: grid;
-  width: min(1244px, calc(100% - clamp(250px, 22.67vw, 272px)));
+  /* Same width as the navbar so the logo and heading line up */
+  width: min(1244px, 73.17vw, calc(100% - 48px));
   min-height: var(--hero-height);
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 40px);
   margin-inline: auto;
+  padding-block: clamp(32px, 4vw, 64px);
 }
 
 .copy {
   position: relative;
   z-index: 1;
-  margin-top: clamp(85px, 9.33vw, 112px);
+  min-width: 0;
 }
 
 .eyebrow {
@@ -190,17 +195,14 @@
 .artwork {
   position: relative;
   display: flex;
-  width: calc(100% + 10px);
-  align-self: start;
+  min-width: 0;
   align-items: center;
-  justify-content: center;
-  margin-top: 0.67vw;
-  transform: translateX(-3.5%);
+  justify-content: flex-end;
 }
 
 .artworkImage {
   display: block;
-  width: min(100%, 470px);
+  width: min(100%, 520px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 24px rgb(255 99 32 / 10%));
@@ -230,14 +232,12 @@
   }
 
   .content {
-    width: min(100% - 36px, 520px);
+    width: calc(100% - 32px);
+    max-width: 560px;
     min-height: 0;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .copy {
-    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 0;
   }
 
   .heading {
@@ -249,7 +249,7 @@
 
   .description,
   .offer {
-    max-width: 470px;
+    max-width: none;
     font-size: 12px;
     line-height: 1.55;
   }
@@ -271,21 +271,15 @@
   }
 
   .artwork {
-    min-height: 0;
-    width: auto;
-    margin: -2px auto -12px;
-    transform: none;
+    justify-content: center;
   }
 
   .artworkImage {
-    width: min(100%, 390px);
+    width: min(100%, 420px);
   }
 }
 
 @media (max-width: 380px) {
-  .content {
-    width: calc(100% - 28px);
-  }
 
   .heading {
     font-size: 26px;

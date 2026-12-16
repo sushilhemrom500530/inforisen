@@ -7,7 +7,7 @@
 }
 
 .container {
-  width: min(1244px, calc(100% - clamp(250px, 22.67vw, 272px)));
+  width: min(1244px, 73.17vw, calc(100% - 48px));
   margin-inline: auto;
 }
 
