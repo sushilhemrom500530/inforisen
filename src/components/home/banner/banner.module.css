@@ -305,6 +305,7 @@
   .signIn,
   .createAccount {
     height: 44px;
+    gap: 8px;
     border-radius: 8px;
     font-size: 13px;
   }

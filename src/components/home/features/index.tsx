@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import featuresArtwork from "../../../assets/best-smm-panel.png";
 import styles from "./features.module.css";
@@ -22,9 +21,8 @@ const iconProps = {
 
 const features: Feature[] = [
   {
-    title: "Instant Delivery",
-    description:
-      "Orders start within 1 minute of payment, fully automated around the clock.",
+    title: "Orders Start in 1 Minute",
+    description: "Every order is processed automatically as soon as it is paid.",
     icon: (
       <svg {...iconProps}>
         <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
@@ -32,9 +30,8 @@ const features: Feature[] = [
     ),
   },
   {
-    title: "Lowest Prices",
-    description:
-      "Services starting at $0.01 per 1K, so every budget can scale fast.",
+    title: "From $0.01 per 1K",
+    description: "Wholesale rates on 4,562+ services, with no monthly fee.",
     icon: (
       <svg {...iconProps}>
         <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
@@ -43,30 +40,28 @@ const features: Feature[] = [
     ),
   },
   {
-    title: "Secure Payments",
-    description:
-      "Encrypted checkout with trusted local and international payment methods.",
+    title: "12 Platforms",
+    description: "Facebook, Instagram, TikTok, YouTube, Telegram, Spotify and more.",
     icon: (
       <svg {...iconProps}>
-        <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" />
-        <path d="m9 12 2 2 4-4" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
       </svg>
     ),
   },
   {
-    title: "Real Engagement",
-    description:
-      "High-quality followers, likes and views that keep your profile credible.",
+    title: "Live Order Tracking",
+    description: "See the start count, progress and remaining amount of each order.",
     icon: (
       <svg {...iconProps}>
-        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+        <path d="M3 3v18h18" />
+        <path d="m7 14 4-4 3 3 5-6" />
       </svg>
     ),
   },
   {
-    title: "Refill Guarantee",
-    description:
-      "Automatic refills on eligible services if any drop happens after delivery.",
+    title: "Refills on Drops",
+    description: "Eligible services are refilled for free if the count drops.",
     icon: (
       <svg {...iconProps}>
         <path d="M21 12a9 9 0 1 1-2.6-6.4" />
@@ -75,77 +70,49 @@ const features: Feature[] = [
     ),
   },
   {
-    title: "24/7 Support",
-    description:
-      "A dedicated team ready to help through live chat and ticket support.",
+    title: "Support Tickets",
+    description: "Open a ticket from your dashboard for any order or payment.",
     icon: (
       <svg {...iconProps}>
-        <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-        <path d="M4 14h3v5H5a1 1 0 0 1-1-1v-4ZM20 14h-3v5h2a1 1 0 0 0 1-1v-4Z" />
+        <path d="M4 5h16v11H8l-4 4V5Z" />
       </svg>
     ),
   },
 ];
 
-const stats = [
-  { value: "4,562+", label: "Services" },
-  { value: "2.4M+", label: "Orders Delivered" },
-  { value: "12", label: "Platforms" },
-];
-
 export default function FeaturesSection() {
   return (
     <section aria-labelledby="features-heading" className={styles.features}>
-      <div aria-hidden="true" className={styles.stars} />
-
       <div className={styles.container}>
         <header className={styles.header}>
-          <span className={styles.eyebrow}>KEY FEATURES</span>
+          <span className={styles.eyebrow}>Key Features</span>
           <h2 className={styles.heading} id="features-heading">
-            Everything You Need to
-            <span> Grow Faster</span>
+            What You Get with <span>Inforisen</span>
           </h2>
           <p className={styles.lead}>
-            Powerful tools, unbeatable prices and reliable delivery — built to
-            help creators, agencies and brands scale across every platform.
+            Order, track and refill social media services from one panel.
           </p>
         </header>
 
         <div className={styles.body}>
           <div className={styles.showcase}>
-            <div aria-hidden="true" className={styles.showcaseGlow} />
             <Image
-              alt="Marketer growing social media engagement with Inforisen"
+              alt="Marketer with a laptop surrounded by social media icons"
               className={styles.showcaseImage}
-              sizes="(max-width: 900px) 80vw, 480px"
+              sizes="(max-width: 900px) 80vw, 34vw"
               src={featuresArtwork}
             />
-            <dl className={styles.stats}>
-              {stats.map((stat) => (
-                <div className={styles.stat} key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          <div className={styles.content}>
-            <ul className={styles.grid}>
-              {features.map((feature) => (
-                <li className={styles.card} key={feature.title}>
-                  <span className={styles.icon}>{feature.icon}</span>
-                  <h3 className={styles.cardTitle}>{feature.title}</h3>
-                  <p className={styles.cardText}>{feature.description}</p>
-                </li>
-              ))}
-            </ul>
-
-            <Link className={styles.cta} href="/signup">
-              Get Started Now
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <ul className={styles.grid}>
+            {features.map((feature) => (
+              <li className={styles.card} key={feature.title}>
+                <span className={styles.icon}>{feature.icon}</span>
+                <h3 className={styles.cardTitle}>{feature.title}</h3>
+                <p className={styles.cardText}>{feature.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

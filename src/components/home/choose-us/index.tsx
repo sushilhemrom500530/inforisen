@@ -5,36 +5,29 @@ import googleReview from "../../../assets/choose-google.png";
 import trustpilotReview from "../../../assets/choose-trustpilot.png";
 import styles from "./choose-us.module.css";
 
-type Review = {
-  platform: string;
-  image: StaticImageData;
-  score: string;
-  count: string;
-};
-
 const reasons = [
   {
-    title: "Trusted by Thousands",
-    text: "Agencies, resellers and creators rely on us for daily growth.",
+    title: "Reseller API",
+    text: "Connect your own panel and resell every service at your price.",
   },
   {
-    title: "Fully Automated Panel",
-    text: "Place, track and refill orders instantly from one dashboard.",
+    title: "Local Payments",
+    text: "Add funds with bKash, Nagad, Rocket, Visa or Mastercard.",
   },
   {
-    title: "Reseller-Friendly API",
-    text: "Connect your own panel and resell our services at your margin.",
+    title: "No Hidden Fees",
+    text: "The price on the service list is the price you pay.",
   },
   {
-    title: "Transparent Pricing",
-    text: "No hidden fees. Pay only for what you order, starting at $0.01.",
+    title: "5% Deposit Bonus",
+    text: "Deposit $100 or more and get 5% added to your balance.",
   },
 ];
 
-const reviews: Review[] = [
-  { platform: "Google", image: googleReview, score: "4.9", count: "1,200+ reviews" },
-  { platform: "Facebook", image: facebookReview, score: "4.8", count: "950+ reviews" },
-  { platform: "Trustpilot", image: trustpilotReview, score: "4.9", count: "1,600+ reviews" },
+const reviews: { platform: string; image: StaticImageData }[] = [
+  { platform: "Google", image: googleReview },
+  { platform: "Facebook", image: facebookReview },
+  { platform: "Trustpilot", image: trustpilotReview },
 ];
 
 export default function ChooseUsSection() {
@@ -43,21 +36,23 @@ export default function ChooseUsSection() {
       <div className={styles.container}>
         <div className={styles.panel}>
           <div className={styles.copy}>
-            <span className={styles.eyebrow}>WHY CHOOSE US</span>
+            <span className={styles.eyebrow}>Why Choose Us</span>
             <h2 className={styles.heading} id="choose-us-heading">
-              The SMM Panel Professionals
-              <span>Trust to Deliver</span>
+              Why Resellers Choose <span>Inforisen</span>
             </h2>
-            <p className={styles.lead}>
-              We combine speed, quality and affordability so you can focus on
-              growing your brand while we handle the delivery.
-            </p>
 
             <ul className={styles.reasons}>
               {reasons.map((reason) => (
                 <li className={styles.reason} key={reason.title}>
                   <span aria-hidden="true" className={styles.check}>
-                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" viewBox="0 0 24 24">
+                    <svg
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2.4"
+                      viewBox="0 0 24 24"
+                    >
                       <path d="m5 12 5 5 9-10" />
                     </svg>
                   </span>
@@ -71,7 +66,7 @@ export default function ChooseUsSection() {
 
             <div className={styles.actions}>
               <Link className={styles.primary} href="/signup">
-                Start Growing Today
+                Create An Account
               </Link>
               <Link className={styles.secondary} href="/services">
                 View Services
@@ -80,20 +75,16 @@ export default function ChooseUsSection() {
           </div>
 
           <div className={styles.reviews}>
-            <p className={styles.reviewsTitle}>Rated excellent by our customers</p>
+            <p className={styles.reviewsTitle}>Reviewed on</p>
             <ul className={styles.reviewList}>
               {reviews.map((review) => (
-                <li className={styles.reviewCard} key={review.platform}>
+                <li key={review.platform}>
                   <Image
-                    alt={`${review.platform} five-star rating`}
+                    alt={`${review.platform} reviews`}
                     className={styles.reviewImage}
-                    sizes="(max-width: 900px) 30vw, 220px"
+                    sizes="(max-width: 900px) 30vw, 16vw"
                     src={review.image}
                   />
-                  <div className={styles.reviewMeta}>
-                    <strong>{review.score}/5</strong>
-                    <span>{review.count}</span>
-                  </div>
                 </li>
               ))}
             </ul>
