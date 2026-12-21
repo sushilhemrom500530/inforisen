@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { revealDelay } from "../../motion/reveal";
 import styles from "./services.module.css";
 
 type Platform = {
@@ -139,7 +140,7 @@ export default function ServicesSection() {
     <section aria-labelledby="services-heading" className={styles.section}>
       <div className={styles.container}>
         <header className={styles.header}>
-          <div className={styles.headerCopy}>
+          <div className={styles.headerCopy} data-reveal>
             <span className={styles.eyebrow}>Our Services</span>
             <h2 className={styles.heading} id="services-heading">
               Services for Every <span>Social Platform</span>
@@ -166,8 +167,8 @@ export default function ServicesSection() {
         </header>
 
         <ul className={styles.grid}>
-          {platforms.map((platform) => (
-            <li key={platform.slug}>
+          {platforms.map((platform, index) => (
+            <li data-reveal key={platform.slug} style={revealDelay(index % 4, 80)}>
               <Link
                 aria-label={`${platform.name} services, starting from ${platform.price} per 1,000`}
                 className={styles.card}
@@ -212,7 +213,7 @@ export default function ServicesSection() {
           ))}
         </ul>
 
-        <p className={styles.note}>
+        <p className={styles.note} data-reveal="fade">
           Plus Threads, Discord, Twitch, SoundCloud and more —{" "}
           <Link href="/services">browse all 4,562+ services</Link>.
         </p>

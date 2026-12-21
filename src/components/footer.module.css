@@ -1,0 +1,250 @@
+.footer {
+  overflow: hidden;
+  background: #020202;
+  color: #f7f4f2;
+}
+
+.container {
+  width: min(1244px, 72.7vw, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* ---------- Closing CTA ---------- */
+.cta {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(80px, 10vw, 180px) 24px clamp(56px, 6vw, 100px);
+  text-align: center;
+}
+
+.arc {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: min(1100px, 80vw);
+  height: auto;
+  opacity: 0.85;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(180deg, #000 20%, transparent 62%);
+  pointer-events: none;
+}
+
+.ctaInner {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.ctaHeading {
+  margin: 0 0 10px;
+  font-family: var(--font-baloo), var(--font-poppins), sans-serif;
+  font-size: clamp(26px, 3vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ctaHeading span {
+  color: #ff7a2e;
+}
+
+.ctaText {
+  margin: 0 auto;
+  max-width: 46ch;
+  color: #bdb6b4;
+  font-size: clamp(11px, 0.9vw, 15px);
+  line-height: 1.6;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(6px, 0.66vw, 11px);
+  margin-top: clamp(20px, 2.2vw, 34px);
+}
+
+/* Same buttons as the banner */
+.primary,
+.secondary {
+  display: inline-flex;
+  min-width: clamp(110px, 10.5vw, 180px);
+  min-height: clamp(36px, 2.9vw, 50px);
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: clamp(6px, 0.5vw, 9px);
+  color: #fff;
+  font-size: clamp(11px, 0.83vw, 14px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.primary {
+  border: 1px solid #ffb27a;
+  background: linear-gradient(180deg, #ff9450 0%, #ff6a1f 100%);
+  box-shadow: 0 10px 40px -10px rgb(255 106 31 / 60%);
+}
+
+.primary:hover {
+  background: linear-gradient(180deg, #ff8a40 0%, #f25d12 100%);
+}
+
+.secondary {
+  border: 1px solid rgb(255 166 100 / 55%);
+  background: rgb(10 9 9 / 80%);
+}
+
+.secondary:hover {
+  background: rgb(255 124 48 / 14%);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid #ffc07e;
+  outline-offset: 3px;
+}
+
+/* ---------- Links ---------- */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 4vw, 72px);
+  padding-block: clamp(32px, 3.4vw, 56px);
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.logo {
+  color: #fff;
+  font-family: var(--font-baloo), var(--font-poppins), sans-serif;
+  font-size: clamp(20px, 1.7vw, 30px);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand p {
+  max-width: 36ch;
+  margin: 10px 0 0;
+  color: #9d9693;
+  font-size: clamp(10px, 0.8vw, 13.5px);
+  line-height: 1.7;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.columnTitle {
+  margin: 0 0 clamp(10px, 1vw, 16px);
+  color: #fff;
+  font-size: clamp(10px, 0.82vw, 14px);
+  font-weight: 600;
+}
+
+.columns ul {
+  display: grid;
+  gap: clamp(7px, 0.7vw, 11px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns a {
+  color: #9d9693;
+  font-size: clamp(10px, 0.8vw, 13.5px);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.columns a:hover {
+  color: #ff8a3d;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: clamp(16px, 1.6vw, 24px);
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  color: #6f6866;
+  font-size: clamp(9px, 0.72vw, 12px);
+}
+
+.bottom p {
+  margin: 0;
+}
+
+/* ---------- Giant wordmark ---------- */
+.wordmark {
+  margin-top: clamp(8px, 1vw, 16px);
+  pointer-events: none;
+}
+
+.wordmarkImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: min(100% - 48px, 720px);
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaText,
+  .brand p,
+  .columns a {
+    font-size: 13px;
+  }
+
+  .columnTitle {
+    font-size: 14px;
+  }
+
+  .bottom {
+    font-size: 12px;
+  }
+
+  .arc {
+    width: 130vw;
+  }
+
+  .primary,
+  .secondary {
+    min-height: 44px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .primary,
+  .secondary {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary,
+  .columns a {
+    transition: none;
+  }
+}

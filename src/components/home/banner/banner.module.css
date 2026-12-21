@@ -344,3 +344,75 @@
     transform: none;
   }
 }
+
+/* ---------- Entrance animation ---------- */
+/*
+ * Uses the individual `translate` / `scale` properties so it never fights
+ * the layout transforms above.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    animation: planet-rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .copy > * {
+    animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .copy > :nth-child(1) {
+    animation-delay: 150ms;
+  }
+
+  .copy > :nth-child(2) {
+    animation-delay: 240ms;
+  }
+
+  .copy > :nth-child(3) {
+    animation-delay: 340ms;
+  }
+
+  .copy > :nth-child(4) {
+    animation-delay: 420ms;
+  }
+
+  .copy > :nth-child(5) {
+    animation-delay: 500ms;
+  }
+
+  .artwork {
+    animation: hero-art 1.2s cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+  }
+
+  .artworkImage {
+    animation: hero-float 7s ease-in-out 1.6s infinite;
+  }
+}
+
+@keyframes planet-rise {
+  from {
+    opacity: 0;
+    translate: 0 6%;
+    scale: 0.96;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+@keyframes hero-art {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.97;
+  }
+}
+
+@keyframes hero-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
