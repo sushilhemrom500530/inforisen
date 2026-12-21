@@ -3,6 +3,7 @@ import Link from "next/link";
 import facebookReview from "../../../assets/choose-facebook.png";
 import googleReview from "../../../assets/choose-google.png";
 import trustpilotReview from "../../../assets/choose-trustpilot.png";
+import { revealDelay } from "../../motion/reveal";
 import styles from "./choose-us.module.css";
 
 const reasons = [
@@ -34,7 +35,7 @@ export default function ChooseUsSection() {
   return (
     <section aria-labelledby="choose-us-heading" className={styles.section}>
       <div className={styles.container}>
-        <div className={styles.panel}>
+        <div className={styles.panel} data-reveal="zoom">
           <div className={styles.copy}>
             <span className={styles.eyebrow}>Why Choose Us</span>
             <h2 className={styles.heading} id="choose-us-heading">
@@ -42,8 +43,13 @@ export default function ChooseUsSection() {
             </h2>
 
             <ul className={styles.reasons}>
-              {reasons.map((reason) => (
-                <li className={styles.reason} key={reason.title}>
+              {reasons.map((reason, index) => (
+                <li
+                  className={styles.reason}
+                  data-reveal
+                  key={reason.title}
+                  style={revealDelay(index, 90, 250)}
+                >
                   <span aria-hidden="true" className={styles.check}>
                     <svg
                       fill="none"
@@ -74,7 +80,7 @@ export default function ChooseUsSection() {
             </div>
           </div>
 
-          <div className={styles.reviews}>
+          <div className={styles.reviews} data-reveal="right" style={revealDelay(0, 0, 200)}>
             <p className={styles.reviewsTitle}>Reviewed on</p>
             <ul className={styles.reviewList}>
               {reviews.map((review) => (

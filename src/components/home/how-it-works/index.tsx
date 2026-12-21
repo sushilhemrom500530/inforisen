@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { revealDelay } from "../../motion/reveal";
 import styles from "./how-it-works.module.css";
 
 type Step = {
@@ -67,7 +67,7 @@ export default function HowItWorksSection() {
   return (
     <section aria-labelledby="how-it-works-heading" className={styles.section}>
       <div className={styles.container}>
-        <header className={styles.header}>
+        <header className={styles.header} data-reveal>
           <span className={styles.eyebrow}>How It Works</span>
           <h2 className={styles.heading} id="how-it-works-heading">
             Start Growing in <span>4 Simple Steps</span>
@@ -79,7 +79,12 @@ export default function HowItWorksSection() {
 
         <ol className={styles.steps}>
           {steps.map((step, index) => (
-            <li className={styles.step} key={step.title}>
+            <li
+              className={styles.step}
+              data-reveal
+              key={step.title}
+              style={revealDelay(index, 120)}
+            >
               <div className={styles.stepTop}>
                 <span className={styles.icon}>{step.icon}</span>
                 <span aria-hidden="true" className={styles.number}>
@@ -91,24 +96,6 @@ export default function HowItWorksSection() {
             </li>
           ))}
         </ol>
-
-        <div className={styles.cta}>
-          <div>
-            <p className={styles.ctaTitle}>Ready to place your first order?</p>
-            <p className={styles.ctaText}>
-              Join thousands of resellers and creators already growing with
-              Inforisen.
-            </p>
-          </div>
-          <div className={styles.actions}>
-            <Link className={styles.primary} href="/signup">
-              Get Started Free
-            </Link>
-            <Link className={styles.secondary} href="/services">
-              View Services
-            </Link>
-          </div>
-        </div>
       </div>
     </section>
   );
