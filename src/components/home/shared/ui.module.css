@@ -1,43 +1,53 @@
-/* Building blocks shared by the home page sections. */
+/*
+ * Building blocks shared by the home page sections and the footer.
+ * Colors and sizes come from the design tokens in styles/globals.css, so
+ * every section follows the light / dark theme switch.
+ */
+
+.section {
+  padding-block: var(--section-y);
+  background: var(--bg);
+  color: var(--text);
+}
 
 .container {
-  width: min(1244px, 72.7vw, calc(100% - 48px));
+  width: var(--container);
   margin-inline: auto;
 }
 
 .eyebrow {
   display: inline-flex;
-  min-height: 17px;
+  min-height: 22px;
   align-items: center;
   padding: 0 10px;
-  border: 1px solid rgb(255 138 61 / 50%);
-  border-radius: 4px;
-  background: rgb(255 120 40 / 12%);
-  color: #ff8a3d;
-  font-size: clamp(8px, 0.7vw, 12px);
+  border: 1px solid color-mix(in srgb, var(--accent-text) 50%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  font-size: var(--fs-2xs);
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
 }
 
 .heading {
-  margin: 8px 0 6px;
+  margin: 10px 0 8px;
   font-family: var(--font-baloo), var(--font-poppins), sans-serif;
-  font-size: clamp(24px, 2.4vw, 41px);
+  font-size: var(--fs-heading);
   font-weight: 700;
   line-height: 1.15;
   text-wrap: balance;
 }
 
 .heading span {
-  color: #ff7a2e;
+  color: var(--accent);
 }
 
 .lead {
   margin: 0;
-  color: #bdb6b4;
-  font-size: clamp(11px, 0.85vw, 14px);
-  line-height: 1.6;
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
@@ -45,15 +55,14 @@
 .primary,
 .secondary {
   display: inline-flex;
-  min-width: clamp(110px, 10.5vw, 180px);
-  min-height: clamp(32px, 2.9vw, 50px);
+  min-width: clamp(140px, 10.5vw, 180px);
+  min-height: clamp(44px, 2.9vw, 50px);
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 16px;
-  border-radius: clamp(6px, 0.5vw, 9px);
-  color: #fff;
-  font-size: clamp(10px, 0.83vw, 14px);
+  padding: 0 20px;
+  border-radius: clamp(8px, 0.5vw, 9px);
+  font-size: var(--fs-sm);
   font-weight: 500;
   text-decoration: none;
   transition:
@@ -64,6 +73,7 @@
 .primary {
   border: 1px solid #ffb27a;
   background: linear-gradient(180deg, #ff9450 0%, #ff6a1f 100%);
+  color: #fff;
 }
 
 .primary:hover {
@@ -72,11 +82,12 @@
 
 .secondary {
   border: 1px solid rgb(255 166 100 / 55%);
-  background: rgb(10 9 9 / 80%);
+  background: var(--ghost-bg);
+  color: var(--ghost-text);
 }
 
 .secondary:hover {
-  background: rgb(255 124 48 / 14%);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ghost-bg));
 }
 
 .primary:active,
@@ -86,7 +97,7 @@
 
 .primary:focus-visible,
 .secondary:focus-visible {
-  outline: 2px solid #ffc07e;
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -102,31 +113,27 @@
   transform: translateX(3px);
 }
 
+/* Header block centered above a section */
+.centeredHeader {
+  max-width: 600px;
+  margin: 0 auto clamp(32px, 3.4vw, 56px);
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .container {
     width: min(100% - 48px, 720px);
   }
 
-  .lead {
-    font-size: 13px;
-  }
-
   .primary,
   .secondary {
-    min-height: 44px;
-    padding-inline: 20px;
-    border-radius: 8px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
 @media (max-width: 560px) {
   .container {
     width: calc(100% - 32px);
-  }
-
-  .heading {
-    font-size: clamp(26px, 7.5vw, 32px);
   }
 }
 

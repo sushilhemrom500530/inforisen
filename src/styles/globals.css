@@ -12,9 +12,76 @@
   }
 }
 
+/*
+ * Design tokens. The site is dark by default; the navbar switch sets
+ * data-theme="light" on <html> (applied before first paint by the boot
+ * script in the root layout) and every section reads these variables.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Layout */
+  --container: min(1244px, 88vw, 100% - 48px);
+  --section-y: clamp(40px, 4vw, 72px);
+
+  /* Type scale: never smaller than comfortable reading sizes */
+  --fs-2xs: clamp(11.5px, 0.1vw + 10.5px, 12.5px); /* eyebrows, tags, meta */
+  --fs-xs: clamp(12.5px, 0.15vw + 10.5px, 13.5px); /* notes, small labels */
+  --fs-sm: clamp(13.5px, 0.2vw + 11px, 15px); /* card and body copy */
+  --fs-md: clamp(14.5px, 0.25vw + 11.5px, 16px); /* leads, buttons */
+  --fs-lg: clamp(16px, 0.3vw + 12.5px, 18px); /* card titles */
+  --fs-xl: clamp(18px, 0.55vw + 11.5px, 23px); /* list titles */
+  --fs-heading: clamp(28px, 1.6vw + 12px, 42px); /* section headings */
+
+  /* Colors */
+  --bg: #020202;
+  --bg-raised: #050404;
+  --surface: #121010;
+  --surface-2: #0e0c0c;
+  --surface-glass: rgb(18 16 16 / 88%);
+  --text: #f7f4f2;
+  --text-strong: #fff;
+  --text-muted: #bdb6b4;
+  --text-soft: #a9a29f;
+  --text-faint: #8f8885;
+  --line: rgb(255 255 255 / 8%);
+  --line-strong: rgb(255 255 255 / 16%);
+  --chip: rgb(255 255 255 / 4%);
+  --accent: #ff7a2e;
+  --accent-text: #ff8a3d;
+  --accent-tint: #ffb48a;
+  --ghost-bg: rgb(10 9 9 / 80%);
+  --ghost-text: #fff;
+  --focus: #ffc07e;
+  --brand-mono: #f5f5f5; /* black-and-white brand marks (TikTok, X) */
+
+  --background: var(--bg);
+  --foreground: var(--text);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbf7f2;
+  --bg-raised: #f4ece3;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-glass: rgb(255 255 255 / 92%);
+  --text: #1f1712;
+  --text-strong: #120c08;
+  --text-muted: #574b44;
+  --text-soft: #62564f;
+  --text-faint: #786c65;
+  --line: rgb(70 35 10 / 12%);
+  --line-strong: rgb(70 35 10 / 22%);
+  --chip: rgb(70 35 10 / 4%);
+  --accent: #e8600f;
+  --accent-text: #c2500a;
+  --accent-tint: #b4480a;
+  --ghost-bg: #ffffff;
+  --ghost-text: #1f1712;
+  --focus: #c2500a;
+  --brand-mono: #1f1712;
 }
 
 @theme inline {
@@ -22,23 +89,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #ededed;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
 }
 
 body {

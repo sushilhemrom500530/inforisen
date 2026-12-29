@@ -4,6 +4,7 @@ import facebookReview from "../../../assets/choose-facebook.png";
 import googleReview from "../../../assets/choose-google.png";
 import trustpilotReview from "../../../assets/choose-trustpilot.png";
 import { revealDelay } from "../../motion/reveal";
+import ui from "../shared/ui.module.css";
 import styles from "./choose-us.module.css";
 
 const reasons = [
@@ -34,11 +35,11 @@ const reviews: { platform: string; image: StaticImageData }[] = [
 export default function ChooseUsSection() {
   return (
     <section aria-labelledby="choose-us-heading" className={styles.section}>
-      <div className={styles.container}>
+      <div className={ui.container}>
         <div className={styles.panel} data-reveal="zoom">
           <div className={styles.copy}>
-            <span className={styles.eyebrow}>Why Choose Us</span>
-            <h2 className={styles.heading} id="choose-us-heading">
+            <span className={ui.eyebrow}>Why Choose Us</span>
+            <h2 className={ui.heading} id="choose-us-heading">
               Why Resellers Choose <span>Inforisen</span>
             </h2>
 
@@ -71,10 +72,10 @@ export default function ChooseUsSection() {
             </ul>
 
             <div className={styles.actions}>
-              <Link className={styles.primary} href="/signup">
+              <Link className={ui.primary} href="/signup">
                 Create An Account
               </Link>
-              <Link className={styles.secondary} href="/services">
+              <Link className={ui.secondary} href="/services">
                 View Services
               </Link>
             </div>

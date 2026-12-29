@@ -16,7 +16,7 @@ export default function BannerSection() {
 
       <div className={styles.content}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}>World&apos;s #1 SMM PANEL</span>
+          <span className={styles.eyebrow}>Fully Automated SMM Panel</span>
           <h1 className={styles.heading}>
             World&apos;s Best and
             <span>Cheapest SMM Panel</span>
@@ -30,12 +30,12 @@ export default function BannerSection() {
             Special Offer: Deposit $100 and get a 5% Bonus instantly.
           </p>
           <div className={styles.actions}>
-            <Link className={styles.signIn} href="/signin">
+            <Link className={styles.primary} href="/signup">
+              Create An Account
+            </Link>
+            <Link className={styles.secondary} href="/signin">
               <span aria-hidden="true" className={styles.lock} />
               Sign In
-            </Link>
-            <Link className={styles.createAccount} href="/signup">
-              Create An Account
             </Link>
           </div>
         </div>

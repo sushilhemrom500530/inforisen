@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Baloo_2, Geist, Geist_Mono, Poppins } from "next/font/google";
 import Footer from "../components/footer";
-import { motionBootScript } from "../components/motion/reveal";
+import { motionBootScript, themeBootScript } from "../components/motion/reveal";
 import ScrollReveal from "../components/motion/scroll-reveal";
 import Navbar from "../components/navbar";
 import "../styles/globals.css";
@@ -62,7 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Sets data-motion before first paint so scroll reveals never flash */}
+        {/* Applies the saved theme and data-motion before first paint so nothing flashes */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="min-h-full flex flex-col">

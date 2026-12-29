@@ -1,3 +1,4 @@
+/* The footer stays dark in both themes: its wordmark art is drawn for dark. */
 .footer {
   overflow: hidden;
   background: #020202;
@@ -5,7 +6,7 @@
 }
 
 .container {
-  width: min(1244px, 72.7vw, calc(100% - 48px));
+  width: var(--container);
   margin-inline: auto;
 }
 
@@ -13,7 +14,7 @@
 .cta {
   position: relative;
   isolation: isolate;
-  padding: clamp(80px, 10vw, 180px) 24px clamp(56px, 6vw, 100px);
+  padding: clamp(72px, 7.5vw, 140px) 24px clamp(48px, 5vw, 88px);
   text-align: center;
 }
 
@@ -38,7 +39,7 @@
 .ctaHeading {
   margin: 0 0 10px;
   font-family: var(--font-baloo), var(--font-poppins), sans-serif;
-  font-size: clamp(26px, 3vw, 52px);
+  font-size: clamp(30px, 3vw, 52px);
   font-weight: 700;
   line-height: 1.1;
   text-wrap: balance;
@@ -52,7 +53,7 @@
   margin: 0 auto;
   max-width: 46ch;
   color: #bdb6b4;
-  font-size: clamp(11px, 0.9vw, 15px);
+  font-size: clamp(15px, 0.25vw + 12px, 16.5px);
   line-height: 1.6;
 }
 
@@ -68,14 +69,14 @@
 .primary,
 .secondary {
   display: inline-flex;
-  min-width: clamp(110px, 10.5vw, 180px);
-  min-height: clamp(36px, 2.9vw, 50px);
+  min-width: clamp(150px, 10.5vw, 180px);
+  min-height: clamp(46px, 2.9vw, 50px);
   align-items: center;
   justify-content: center;
   padding: 0 18px;
   border-radius: clamp(6px, 0.5vw, 9px);
   color: #fff;
-  font-size: clamp(11px, 0.83vw, 14px);
+  font-size: clamp(14px, 0.2vw + 11px, 15px);
   font-weight: 500;
   text-decoration: none;
   transition: background 160ms ease;
@@ -119,7 +120,7 @@
 .logo {
   color: #fff;
   font-family: var(--font-baloo), var(--font-poppins), sans-serif;
-  font-size: clamp(20px, 1.7vw, 30px);
+  font-size: clamp(22px, 1.7vw, 30px);
   font-weight: 800;
   text-decoration: none;
 }
@@ -128,7 +129,7 @@
   max-width: 36ch;
   margin: 10px 0 0;
   color: #9d9693;
-  font-size: clamp(10px, 0.8vw, 13.5px);
+  font-size: clamp(13.5px, 0.2vw + 11px, 15px);
   line-height: 1.7;
 }
 
@@ -141,7 +142,7 @@
 .columnTitle {
   margin: 0 0 clamp(10px, 1vw, 16px);
   color: #fff;
-  font-size: clamp(10px, 0.82vw, 14px);
+  font-size: clamp(14px, 0.2vw + 11.5px, 15px);
   font-weight: 600;
 }
 
@@ -154,8 +155,8 @@
 }
 
 .columns a {
-  color: #9d9693;
-  font-size: clamp(10px, 0.8vw, 13.5px);
+  color: #a9a29f;
+  font-size: clamp(13.5px, 0.2vw + 11px, 15px);
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -171,8 +172,8 @@
   gap: 8px 24px;
   padding-block: clamp(16px, 1.6vw, 24px);
   border-top: 1px solid rgb(255 255 255 / 8%);
-  color: #6f6866;
-  font-size: clamp(9px, 0.72vw, 12px);
+  color: #8a8381;
+  font-size: clamp(12.5px, 0.15vw + 10.5px, 13.5px);
 }
 
 .bottom p {
@@ -200,29 +201,13 @@
     grid-template-columns: 1fr;
   }
 
-  .ctaText,
-  .brand p,
-  .columns a {
-    font-size: 13px;
-  }
-
-  .columnTitle {
-    font-size: 14px;
-  }
-
-  .bottom {
-    font-size: 12px;
-  }
-
   .arc {
     width: 130vw;
   }
 
   .primary,
   .secondary {
-    min-height: 44px;
     border-radius: 8px;
-    font-size: 13px;
   }
 }
 

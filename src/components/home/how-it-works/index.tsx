@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { revealDelay } from "../../motion/reveal";
+import ui from "../shared/ui.module.css";
 import styles from "./how-it-works.module.css";
 
 type Step = {
@@ -65,14 +66,14 @@ const steps: Step[] = [
 
 export default function HowItWorksSection() {
   return (
-    <section aria-labelledby="how-it-works-heading" className={styles.section}>
-      <div className={styles.container}>
-        <header className={styles.header} data-reveal>
-          <span className={styles.eyebrow}>How It Works</span>
-          <h2 className={styles.heading} id="how-it-works-heading">
+    <section aria-labelledby="how-it-works-heading" className={ui.section}>
+      <div className={ui.container}>
+        <header className={ui.centeredHeader} data-reveal>
+          <span className={ui.eyebrow}>How It Works</span>
+          <h2 className={ui.heading} id="how-it-works-heading">
             Start Growing in <span>4 Simple Steps</span>
           </h2>
-          <p className={styles.lead}>
+          <p className={ui.lead}>
             From sign-up to your first delivered order in just a few minutes.
           </p>
         </header>

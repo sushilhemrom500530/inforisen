@@ -1,21 +1,21 @@
 .section {
-  padding-block: clamp(24px, 3vw, 56px) clamp(56px, 6.5vw, 112px);
-  background: #020202;
-  color: #f7f4f2;
+  padding-block: var(--section-y);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .panel {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(24px, 3.5vw, 60px);
   overflow: hidden;
-  padding: clamp(24px, 3.2vw, 56px);
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: clamp(12px, 1.2vw, 20px);
-  background: #0b0909;
+  padding: clamp(28px, 3.2vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: clamp(14px, 1.2vw, 20px);
+  background: var(--surface-2);
 }
 
 /* Orange flame art rising from the bottom edge */
@@ -24,7 +24,7 @@
   z-index: -1;
   inset: auto 0 -2px;
   height: 70%;
-  background: url("../../../assets/earn-bg.png") center bottom / 120% auto
+  background: url("../../../assets/earn-bg.webp") center bottom / 120% auto
     no-repeat;
   content: "";
   opacity: 0.22;
@@ -40,7 +40,7 @@
 
 .artworkImage {
   display: block;
-  width: min(100%, 460px);
+  width: min(100%, 540px);
   height: auto;
   animation: float 7s ease-in-out infinite;
 }
@@ -70,26 +70,26 @@
 .steps li > span {
   display: inline-grid;
   flex: none;
-  width: clamp(20px, 1.7vw, 28px);
-  height: clamp(20px, 1.7vw, 28px);
+  width: 28px;
+  height: 28px;
   place-items: center;
   border: 1px solid rgb(255 138 61 / 45%);
   border-radius: 50%;
-  color: #ff8a3d;
-  font-size: clamp(9px, 0.75vw, 12.5px);
+  color: var(--accent-text);
+  font-size: var(--fs-2xs);
   font-weight: 600;
 }
 
 .steps strong {
   display: block;
-  font-size: clamp(10px, 0.85vw, 14px);
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 
 .steps p {
   margin: 2px 0 0;
-  color: #9d9693;
-  font-size: clamp(8.5px, 0.72vw, 12px);
+  color: var(--text-soft);
+  font-size: var(--fs-xs);
   line-height: 1.5;
 }
 
@@ -104,17 +104,17 @@
 }
 
 .calculator {
-  padding: clamp(14px, 1.5vw, 24px);
+  padding: clamp(18px, 1.5vw, 24px);
   border: 1px solid rgb(255 138 61 / 22%);
-  border-radius: clamp(8px, 0.8vw, 12px);
-  background: rgb(18 14 12 / 85%);
+  border-radius: 12px;
+  background: var(--surface-glass);
   backdrop-filter: blur(8px);
 }
 
 .calcTitle {
   margin: 0 0 clamp(10px, 1vw, 16px);
-  color: #bdb6b4;
-  font-size: clamp(9px, 0.74vw, 12.5px);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -129,15 +129,15 @@
   align-items: baseline;
   justify-content: space-between;
   margin-bottom: 8px;
-  font-size: clamp(10px, 0.82vw, 14px);
+  font-size: var(--fs-sm);
 }
 
 .fieldHead label {
-  color: #d9d3d1;
+  color: var(--text-muted);
 }
 
 .fieldHead output {
-  color: #fff;
+  color: var(--text-strong);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -153,7 +153,7 @@
   background: linear-gradient(
     90deg,
     #ff7a2e var(--fill),
-    rgb(255 255 255 / 12%) var(--fill)
+    var(--line-strong) var(--fill)
   );
   cursor: pointer;
 }
@@ -183,7 +183,7 @@
 }
 
 .range:focus-visible {
-  outline: 2px solid #ffc07e;
+  outline: 2px solid var(--focus);
   outline-offset: 6px;
 }
 
@@ -193,26 +193,26 @@
   gap: 10px;
   margin-top: clamp(14px, 1.4vw, 22px);
   padding-top: clamp(12px, 1.2vw, 18px);
-  border-top: 1px dashed rgb(255 255 255 / 12%);
+  border-top: 1px dashed var(--line-strong);
 }
 
 .result span {
   display: block;
-  color: #8f8885;
-  font-size: clamp(8.5px, 0.72vw, 12px);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
 }
 
 .result strong {
   display: block;
   font-family: var(--font-baloo), var(--font-poppins), sans-serif;
-  font-size: clamp(20px, 1.9vw, 32px);
+  font-size: clamp(24px, 1.9vw, 32px);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .result div:last-child strong {
-  color: #ff8a3d;
+  color: var(--accent-text);
 }
 
 @media (max-width: 900px) {
@@ -225,22 +225,6 @@
     width: min(70%, 340px);
   }
 
-  .steps strong,
-  .fieldHead {
-    font-size: 13px;
-  }
-
-  .steps p,
-  .calcTitle,
-  .result span {
-    font-size: 11.5px;
-  }
-
-  .steps li > span {
-    width: 26px;
-    height: 26px;
-    font-size: 12px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -265,4 +249,12 @@
   .range::-webkit-slider-thumb {
     transition: none;
   }
+}
+
+:global(html[data-theme="light"]) .panel {
+  box-shadow: 0 1px 2px rgb(70 35 10 / 5%);
+}
+
+:global(html[data-theme="light"]) .panel::before {
+  opacity: 0.14;
 }

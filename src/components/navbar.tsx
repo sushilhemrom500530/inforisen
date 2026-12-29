@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import desert from "../assets/theme-logo.jpg";
 import sun from "../assets/navbar-sun.png";
 import styles from "./navbar.module.css";
@@ -35,17 +35,7 @@ export default function Navbar() {
   const menuId = useId();
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    try {
-      const theme = localStorage.getItem("inforisen-theme");
-
-      if (theme === "light" || theme === "dark") {
-        document.documentElement.dataset.theme = theme;
-      }
-    } catch {
-      // The switch still works when browser storage is unavailable.
-    }
-  }, []);
+  // The saved theme is applied before first paint by themeBootScript.
 
   function toggleTheme() {
     const root = document.documentElement;
@@ -85,12 +75,21 @@ export default function Navbar() {
 
         <div className={styles.actions}>
           <Link
+            className={styles.signIn}
+            href="/signin"
+            prefetch={false}
+            onNavigate={closeMenu}
+          >
+            <span className={styles.lock} aria-hidden="true" />
+            Sign In
+          </Link>
+
+          <Link
             className={styles.signUp}
             href="/signup"
             prefetch={false}
             onNavigate={closeMenu}
           >
-            <span className={styles.lock} aria-hidden="true" />
             Sign Up
           </Link>
 
@@ -129,6 +128,11 @@ export default function Navbar() {
 
         <ul className={styles.mobileLinks} hidden={!menuOpen} id={menuId}>
           <NavigationLinks onNavigate={closeMenu} />
+          <li>
+            <Link href="/signin" prefetch={false} onNavigate={closeMenu}>
+              Sign In
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

@@ -1,56 +1,5 @@
-.features {
-  padding-block: clamp(56px, 6.5vw, 112px);
-  background: #020202;
-  color: #f7f4f2;
-}
+/* Container, eyebrow, heading and lead come from ../shared/ui.module.css */
 
-.container {
-  width: min(1244px, 72.7vw, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* Header */
-.header {
-  max-width: 560px;
-  margin: 0 auto clamp(32px, 4vw, 64px);
-  text-align: center;
-}
-
-.eyebrow {
-  display: inline-flex;
-  min-height: 17px;
-  align-items: center;
-  padding: 0 10px;
-  border: 1px solid rgb(255 138 61 / 50%);
-  border-radius: 4px;
-  background: rgb(255 120 40 / 12%);
-  color: #ff8a3d;
-  font-size: clamp(8px, 0.7vw, 12px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-.heading {
-  margin: 8px 0 6px;
-  font-family: var(--font-baloo), var(--font-poppins), sans-serif;
-  font-size: clamp(24px, 2.4vw, 41px);
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-.heading span {
-  color: #ff7a2e;
-}
-
-.lead {
-  margin: 0;
-  color: #bdb6b4;
-  font-size: clamp(11px, 0.85vw, 14px);
-  line-height: 1.6;
-}
-
-/* Body */
 .body {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -73,19 +22,19 @@
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1vw, 16px);
+  gap: clamp(12px, 1vw, 16px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .card {
-  padding: clamp(14px, 1.4vw, 22px);
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: clamp(8px, 0.8vw, 12px);
+  padding: clamp(18px, 1.4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background:
     url("../../../assets/growth-bg.png") center / 100% 100% no-repeat,
-    #121010;
+    var(--surface);
   transition: border-color 160ms ease;
 }
 
@@ -95,13 +44,13 @@
 
 .icon {
   display: inline-grid;
-  width: clamp(28px, 2.4vw, 40px);
-  height: clamp(28px, 2.4vw, 40px);
+  width: clamp(36px, 2.4vw, 42px);
+  height: clamp(36px, 2.4vw, 42px);
   place-items: center;
   border: 1px solid rgb(255 138 61 / 35%);
-  border-radius: clamp(6px, 0.6vw, 10px);
-  background: rgb(255 122 46 / 12%);
-  color: #ff8a3d;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
 }
 
 .icon svg {
@@ -110,24 +59,19 @@
 }
 
 .cardTitle {
-  margin: clamp(10px, 1vw, 14px) 0 4px;
-  font-size: clamp(11px, 0.95vw, 16px);
+  margin: 14px 0 4px;
+  font-size: var(--fs-lg);
   font-weight: 600;
 }
 
 .cardText {
   margin: 0;
-  color: #a9a29f;
-  font-size: clamp(9px, 0.77vw, 13px);
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
   line-height: 1.6;
 }
 
-/* Tablet */
 @media (max-width: 900px) {
-  .container {
-    width: min(100% - 48px, 720px);
-  }
-
   .body {
     grid-template-columns: 1fr;
   }
@@ -135,41 +79,11 @@
   .showcaseImage {
     width: min(80%, 420px);
   }
-
-  .lead {
-    font-size: 13px;
-  }
-
-  .cardTitle {
-    font-size: 14px;
-  }
-
-  .cardText {
-    font-size: 12px;
-  }
 }
 
-/* Mobile */
 @media (max-width: 560px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
-  .heading {
-    font-size: clamp(26px, 7.5vw, 32px);
-  }
-
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .icon {
-    width: 36px;
-    height: 36px;
   }
 
   .showcaseImage {
@@ -181,4 +95,12 @@
   .card {
     transition: none;
   }
+}
+
+/* The textured card art is dark; light cards get a soft orange corner glow */
+:global(html[data-theme="light"]) .card {
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgb(255 138 61 / 16%), transparent 55%),
+    var(--surface);
+  box-shadow: 0 1px 2px rgb(70 35 10 / 5%);
 }

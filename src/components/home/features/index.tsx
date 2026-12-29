@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import featuresArtwork from "../../../assets/best-smm-panel.png";
 import { revealDelay } from "../../motion/reveal";
+import ui from "../shared/ui.module.css";
 import styles from "./features.module.css";
 
 type Feature = {
@@ -83,14 +84,14 @@ const features: Feature[] = [
 
 export default function FeaturesSection() {
   return (
-    <section aria-labelledby="features-heading" className={styles.features}>
-      <div className={styles.container}>
-        <header className={styles.header} data-reveal>
-          <span className={styles.eyebrow}>Key Features</span>
-          <h2 className={styles.heading} id="features-heading">
+    <section aria-labelledby="features-heading" className={ui.section}>
+      <div className={ui.container}>
+        <header className={ui.centeredHeader} data-reveal>
+          <span className={ui.eyebrow}>Key Features</span>
+          <h2 className={ui.heading} id="features-heading">
             What You Get with <span>Inforisen</span>
           </h2>
-          <p className={styles.lead}>
+          <p className={ui.lead}>
             Order, track and refill social media services from one panel.
           </p>
         </header>

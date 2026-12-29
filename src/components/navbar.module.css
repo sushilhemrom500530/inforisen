@@ -4,10 +4,10 @@
   --nav-surface: #0a0a0a;
   --nav-glow: rgb(39 22 5 / 56%);
   --nav-edge: #111;
-  --nav-height: clamp(38px, 4.15vw, 76px);
-  --nav-text-size: clamp(7px, 0.72vw, 12.4px);
-  --switch-width: clamp(30px, 3.27vw, 56px);
-  --switch-height: clamp(16px, 1.68vw, 29px);
+  --nav-height: clamp(60px, 4.15vw, 76px);
+  --nav-text-size: clamp(13.5px, 0.2vw + 11px, 14.5px);
+  --switch-width: clamp(44px, 3.27vw, 56px);
+  --switch-height: clamp(23px, 1.68vw, 29px);
 
   flex: none;
   border-block-start: 1px solid #bf9b25;
@@ -34,7 +34,7 @@
 .nav {
   display: flex;
   padding-top: 6px;
-  width: min(1244px, 72.7vw, calc(100% - 48px));
+  width: var(--container);
   min-height: var(--nav-height);
   align-items: center;
   justify-content: space-between;
@@ -43,7 +43,7 @@
 
 .brand {
   color: var(--nav-strong);
-  font-size: clamp(12px, 1.25vw, 21.5px);
+  font-size: clamp(19px, 1.25vw, 22px);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -58,7 +58,7 @@
 .desktopLinks {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.86vw, 32px);
+  gap: clamp(18px, 1.86vw, 32px);
 }
 
 .desktopLinks a,
@@ -71,7 +71,7 @@
 
 .desktopLinks a:hover,
 .mobileLinks a:hover,
-.signUp:hover {
+.signIn:hover {
   color: var(--nav-strong);
 }
 
@@ -81,12 +81,30 @@
   gap: clamp(10px, 1.06vw, 18px);
 }
 
-.signUp {
+.signIn {
   display: inline-flex;
   min-height: 32px;
   align-items: center;
   gap: 0.5em;
   white-space: nowrap;
+}
+
+.signUp {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid #ffb27a;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ff9450 0%, #ff6a1f 100%);
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 160ms ease;
+}
+
+.signUp:hover {
+  background: linear-gradient(180deg, #ff8a40 0%, #f25d12 100%);
 }
 
 .lock {
@@ -199,7 +217,7 @@
   content: "";
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .header {
     --nav-height: 58px;
     --nav-text-size: 14px;
@@ -207,9 +225,13 @@
     --switch-height: 21px;
   }
 
+  .signIn {
+    display: none;
+  }
+
   .nav {
     padding-top: 0;
-    width: calc(100% - 32px);
+    width: min(100% - 32px, 720px);
     flex-wrap: wrap;
   }
 
@@ -228,7 +250,6 @@
     gap: 8px;
   }
 
-  .signUp,
   .themeButton,
   .menuButton {
     min-height: 44px;

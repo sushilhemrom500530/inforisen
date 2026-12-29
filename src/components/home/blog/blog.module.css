@@ -1,7 +1,7 @@
 .section {
-  padding-block: clamp(24px, 3vw, 56px) clamp(56px, 6.5vw, 112px);
-  background: #020202;
-  color: #f7f4f2;
+  padding-block: var(--section-y);
+  background: var(--bg);
+  color: var(--text);
 }
 
 .header {
@@ -27,9 +27,9 @@
 .post {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 8%);
-  border-radius: clamp(10px, 1vw, 16px);
-  background: #0e0c0c;
+  border: 1px solid var(--line);
+  border-radius: clamp(12px, 1vw, 16px);
+  background: var(--surface-2);
   transition: border-color 200ms ease;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .post:focus-within {
-  outline: 2px solid #ffc07e;
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .body {
-  padding: clamp(14px, 1.5vw, 24px);
+  padding: clamp(18px, 1.5vw, 24px);
 }
 
 .meta {
@@ -81,28 +81,28 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 clamp(8px, 0.8vw, 12px);
-  color: #8f8885;
-  font-size: clamp(8.5px, 0.72vw, 12px);
+  color: var(--text-faint);
+  font-size: var(--fs-2xs);
 }
 
 .category {
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgb(255 122 46 / 14%);
-  color: #ff8a3d;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
   font-weight: 500;
 }
 
 .title {
   margin: 0 0 6px;
-  font-size: clamp(12px, 1.05vw, 18px);
+  font-size: var(--fs-lg);
   font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
 }
 
 .featured .title {
-  font-size: clamp(15px, 1.45vw, 25px);
+  font-size: clamp(20px, 1.45vw, 25px);
   line-height: 1.3;
 }
 
@@ -126,8 +126,8 @@
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: #a9a29f;
-  font-size: clamp(9px, 0.78vw, 13px);
+  color: var(--text-soft);
+  font-size: var(--fs-sm);
   line-height: 1.65;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -138,8 +138,8 @@
   align-items: center;
   gap: 6px;
   margin-top: clamp(12px, 1.2vw, 18px);
-  color: #ff8a3d;
-  font-size: clamp(9.5px, 0.8vw, 13.5px);
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
@@ -161,23 +161,6 @@
 
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .title {
-    font-size: 15px;
-  }
-
-  .featured .title {
-    font-size: 19px;
-  }
-
-  .excerpt,
-  .readMore {
-    font-size: 13px;
-  }
-
-  .meta {
-    font-size: 11.5px;
   }
 }
 
@@ -202,4 +185,8 @@
   .post:hover .readMore svg {
     transform: none;
   }
+}
+
+:global(html[data-theme="light"]) .post {
+  box-shadow: 0 1px 2px rgb(70 35 10 / 5%);
 }

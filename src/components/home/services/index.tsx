@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { revealDelay } from "../../motion/reveal";
+import { ArrowRightIcon } from "../shared/icons";
+import ui from "../shared/ui.module.css";
 import styles from "./services.module.css";
 
 type Platform = {
@@ -51,7 +53,7 @@ const platforms: Platform[] = [
   {
     name: "TikTok",
     slug: "tiktok",
-    brand: "#f5f5f5",
+    brand: "var(--brand-mono)",
     services: 560,
     price: "$0.01",
     tags: ["Followers", "Likes", "Video Views"],
@@ -90,7 +92,7 @@ const platforms: Platform[] = [
   {
     name: "X (Twitter)",
     slug: "twitter",
-    brand: "#f5f5f5",
+    brand: "var(--brand-mono)",
     services: 310,
     price: "$0.05",
     tags: ["Followers", "Likes", "Reposts"],
@@ -138,31 +140,21 @@ const platforms: Platform[] = [
 export default function ServicesSection() {
   return (
     <section aria-labelledby="services-heading" className={styles.section}>
-      <div className={styles.container}>
+      <div className={ui.container}>
         <header className={styles.header}>
           <div className={styles.headerCopy} data-reveal>
-            <span className={styles.eyebrow}>Our Services</span>
-            <h2 className={styles.heading} id="services-heading">
+            <span className={ui.eyebrow}>Our Services</span>
+            <h2 className={ui.heading} id="services-heading">
               Services for Every <span>Social Platform</span>
             </h2>
-            <p className={styles.lead}>
+            <p className={ui.lead}>
               Followers, likes, views and more, delivered automatically at
               wholesale prices.
             </p>
           </div>
-          <Link className={styles.secondary} href="/services">
+          <Link className={`${ui.secondary} ${styles.headerLink}`} href="/services">
             View All Services
-            <svg
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <ArrowRightIcon />
           </Link>
         </header>
 
